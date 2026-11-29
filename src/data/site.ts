@@ -59,7 +59,7 @@ export const events = [
     ],
     about: 'Where new students met TeamCodeLocked and found their crew.',
     gallery: [img('events/orientation/orientation-1.webp'), img('events/orientation/orientation-2.webp')],
-    videos: [1, 2, 3, 4, 5, 6].map((n) => `${base}/videos/orientation/bts-${n}.mp4`),
+    videos: [2, 3, 4, 5, 6].map((n) => `${base}/videos/orientation/bts-${n}.mp4`),
   },
 ];
 
