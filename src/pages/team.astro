@@ -8,7 +8,8 @@ import Segmented from '../components/Segmented.astro';
 import TeamBoard from '../components/TeamBoard.astro';
 import Footer from '../components/Footer.astro';
 import { archive2526, teamFilters } from '../data/site';
-const crewGroups = (['Organising', 'Volunteering'] as const).map((c) => ({ name: c, people: archive2526.filter((p) => p.committee === c) }));
+// One crew list: people with photos first, everyone else in data order.
+const crew = archive2526.filter((p) => p.committee !== 'Core').sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
 ---
 <BaseLayout title="Team" description="The people behind TeamCodeLocked, BMSCE's tech club.">
   <FolderTabs current="Team" />
@@ -39,14 +40,9 @@ const crewGroups = (['Organising', 'Volunteering'] as const).map((c) => ({ name:
         <h2 id="crew-title" class="h2">Organising &amp; volunteering crews</h2>
         <button type="button" class="crew-close" aria-label="Close">✕</button>
       </div>
-      {crewGroups.map((g) => (
-        <section class="crew-sec" aria-label={`${g.name} crew`}>
-          <h3 class="h3 ch">{g.name} crew</h3>
-          <div class="grid small">
-            {g.people.map((p) => <PersonFile name={p.name} role={p.team} photo={p.photo} />)}
-          </div>
-        </section>
-      ))}
+      <div class="grid small">
+        {crew.map((p) => <PersonFile name={p.name} role={p.team} photo={p.photo} />)}
+      </div>
     </dialog>
   </main>
   <Footer />
@@ -80,7 +76,6 @@ const crewGroups = (['Organising', 'Volunteering'] as const).map((c) => ({ name:
   .crew-head .h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
   .crew-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--folder-2); color: var(--text); font-size: 1.125rem; cursor: pointer; }
   @media (hover: hover) and (pointer: fine) { .crew-close:hover { background: var(--folder-hover); } }
-  .crew-sec + .crew-sec { margin-top: var(--s-8); }
   @media (prefers-reduced-motion: reduce) { .crew-dialog[open], .crew-dialog[open]::backdrop { animation: none; } }
   .none { margin-top: var(--s-5); }
   @media (max-width: 560px) {
