@@ -49,24 +49,27 @@ import { site, events, crews, heads, img, href } from '../data/site';
       <div class="about">
         <h2 class="h2">What we do</h2>
         <div class="about-grid scatter">
-          <a class="block big link-block scatter-item" style="--sx:-14vw;--sy:10vh;--sr:-4deg;--land:40%" href={href('/events')}>
+          <a class="block link-block scatter-item" style="--card:var(--case-lb);--sx:-14vw;--sy:10vh;--sr:-4deg;--land:40%" href={href('/events')}>
+            <span class="no num">No. 01 · Events</span>
             <div class="posters">
-              {events.map((e, i) => <img class="scatter-item" style={`--sx:${(i - 1) * 8}vw;--sy:-6vh;--sr:${(i - 1) * 9}deg;--land:${44 + i * 4}%`} src={e.poster} alt="" loading="lazy" decoding="async" />)}
+              {events.map((e) => <img src={e.poster} alt="" loading="lazy" decoding="async" />)}
             </div>
             <h3>Events</h3>
-            <p>Escape rooms, a Jenga mystery and memory hunts at Utsav. <span class="go">See events →</span></p>
+            <p class="detail">Escape rooms, a Jenga mystery and memory hunts at Utsav. <span class="go">See events →</span></p>
           </a>
-          <a class="block link-block scatter-item" style="--sx:-10vw;--sy:18vh;--sr:5deg;--land:48%" href={site.bitbybit} target="_blank" rel="noopener">
+          <a class="block link-block scatter-item" style="--card:var(--case-ms);--sx:-10vw;--sy:18vh;--sr:5deg;--land:48%" href={site.bitbybit} target="_blank" rel="noopener">
+            <span class="no num">No. 02 · Platform</span>
             <code class="mark" aria-hidden="true">while (true) solve();</code>
             <h3>BitByBit</h3>
-            <p>Our own coding platform, with weekly contests. <span class="go">Open BitByBit ↗</span><span class="sr-only"> (opens in a new tab)</span></p>
+            <p class="detail">Our own coding platform, with weekly contests. <span class="go">Open BitByBit ↗</span><span class="sr-only"> (opens in a new tab)</span></p>
           </a>
-          <a class="block link-block scatter-item" style="--sx:12vw;--sy:18vh;--sr:-5deg;--land:52%" href={href('/team')}>
+          <a class="block link-block scatter-item" style="--card:var(--case-cr);--sx:12vw;--sy:18vh;--sr:-5deg;--land:52%" href={href('/team')}>
+            <span class="no num">No. 03 · People</span>
             <div class="faces" aria-hidden="true">
               {heads.filter((h) => h.photo).slice(0, 5).map((h) => <img src={h.photo} alt="" loading="lazy" decoding="async" />)}
             </div>
             <h3>The team</h3>
-            <p>The students who build, design and run it all. <span class="go">Meet them →</span></p>
+            <p class="detail">The students who build, design and run it all. <span class="go">Meet them →</span></p>
           </a>
         </div>
       </div>
@@ -148,21 +151,41 @@ import { site, events, crews, heads, img, href } from '../data/site';
 
   /* about */
   .about .h2 { margin-bottom: var(--s-7); }
-  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-5); }
-  .block { background: var(--folder-2); border: 1px solid var(--line); border-radius: var(--r-folder); padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
-  .block h3 { font: 900 1.75rem/1 var(--font-display); font-variation-settings: "wdth" 72; text-transform: uppercase; margin-top: auto; padding-top: var(--s-5); }
-  .block p { color: var(--text-soft); }
-  .posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  /* Folder cards: equal at rest; the hovered/focused one widens and reveals its blurb. */
+  .about-grid { display: flex; gap: var(--s-4); height: clamp(340px, 30vw, 400px); }
+  .block {
+    flex: 1 1 0; min-width: 0; position: relative; overflow: hidden;
+    background: var(--card); color: #fff; border-radius: var(--r-folder);
+    padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4);
+    transition: flex-grow var(--dur-sheet) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out);
+  }
+  .no { font: 700 0.75rem/1.2 var(--font-typed); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; white-space: nowrap; }
+  .block h3 { font: 900 clamp(1.75rem, 2.6vw, 2.5rem)/0.92 var(--font-display); font-variation-settings: "wdth" 66; text-transform: uppercase; margin-top: auto; white-space: nowrap; }
+  .detail {
+    color: rgba(255, 255, 255, 0.86); width: 34ch; flex: none; min-height: 3lh; margin: 0;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity var(--dur-small) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+  }
+  .posters { display: grid; grid-template-columns: repeat(3, minmax(96px, 1fr)); gap: 8px; width: max(100%, 320px); max-width: 520px; }
   .posters img { width: 100%; aspect-ratio: 1115 / 902; object-fit: cover; background: #fff; padding: 4px; box-shadow: var(--shadow-rest); }
-  .mark { font: 500 0.9375rem/1.4 var(--font-code); color: var(--teal); background: var(--desk); border: 1px solid var(--desk-line); border-radius: 6px; padding: 12px 14px; }
-  .link-block { color: inherit; text-decoration: none; transition: border-color var(--dur-hover) var(--ease-out), transform var(--dur-ui) var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .link-block:hover { border-color: var(--text-soft); transform: translateY(-2px); } .link-block:hover .go { color: var(--text); } }
-  .link-block:active { transform: scale(0.985); }
-  .go { color: var(--teal); font-weight: 600; white-space: nowrap; }
+  .mark { align-self: flex-start; white-space: nowrap; font: 500 0.9375rem/1.4 var(--font-code); color: var(--teal); background: var(--desk); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 12px 14px; }
+  .link-block { text-decoration: none; }
+  .go { color: #fff; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
   .faces { display: flex; }
   .faces img { flex: none; width: 60px; height: 60px; object-fit: cover; border: 3px solid #fff; box-shadow: var(--shadow-rest); }
   .faces img + img { margin-left: -14px; }
 
+  .block:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .block:focus-visible { flex-grow: 2.2; }
+  .block:focus-visible .detail { opacity: 1; transform: none; }
+  .block:active { box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.08); }
+  @media (hover: hover) and (pointer: fine) {
+    .block:hover { flex-grow: 2.2; box-shadow: var(--shadow-raised); }
+    .block:hover .detail { opacity: 1; transform: none; transition-delay: 80ms; }
+  }
+  /* Touch: nothing to hover, so show every blurb. */
+  @media (hover: none) { .detail { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .block, .detail { transition: none; } }
 
   /* bitbybit */
   .bbb-left { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-6); height: 100%; }
@@ -186,16 +209,16 @@ import { site, events, crews, heads, img, href } from '../data/site';
   .join-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); }
   .join-right { display: grid; align-content: center; height: 100%; padding-top: var(--s-5); }
 
-  @media (max-width: 1100px) {
-    .about-grid { grid-template-columns: 1fr 1fr; }
-    .block.big { grid-column: 1 / -1; }
+  @media (max-width: 860px) {
+    .about-grid { flex-direction: column; height: auto; }
+    .block, .block:hover, .block:focus-visible { flex: none; }
+    .block h3 { padding-top: var(--s-4); }
+    .detail { opacity: 1; transform: none; width: auto; min-height: 0; }
+    .posters { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     :global(.hero) { min-height: 0; }
     .peek { display: none; }
     .hero-right { padding-bottom: var(--s-5); }
-  }
-  @media (max-width: 560px) {
-    .about-grid { grid-template-columns: 1fr; }
   }
 </style>
