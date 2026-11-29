@@ -7,8 +7,8 @@ import PersonFile from '../components/PersonFile.astro';
 import Segmented from '../components/Segmented.astro';
 import TeamBoard from '../components/TeamBoard.astro';
 import Footer from '../components/Footer.astro';
-import { archive2526, clubCoordinators2526, teamFilters } from '../data/site';
-const committees = ['Core', 'Organising', 'Volunteering'] as const;
+import { archive2526, teamFilters } from '../data/site';
+const crewGroups = (['Organising', 'Volunteering'] as const).map((c) => ({ name: c, people: archive2526.filter((p) => p.committee === c) }));
 ---
 <BaseLayout title="Team" description="The people behind TeamCodeLocked, BMSCE's tech club.">
   <FolderTabs current="Team" />
@@ -18,7 +18,7 @@ const committees = ['Core', 'Organising', 'Volunteering'] as const;
 
     <Folder label="Committee">
       <div class="controls">
-        <Segmented name="year" label="Committee year" options={['2026–27', '2025–26']} />
+        <Segmented name="year" label="Committee year" options={['2026–27']} />
         <Segmented name="team" label="Filter by team" options={teamFilters} />
       </div>
 
@@ -26,31 +26,28 @@ const committees = ['Core', 'Organising', 'Volunteering'] as const;
       <div class="year" data-year="2026–27">
         <h2 class="h2 yh">2026–27</h2>
         <TeamBoard emails />
-        <div class="empty-card soon">
+        <button type="button" class="empty-card soon crew-open" aria-haspopup="dialog" aria-controls="crew-dialog">
           <strong>Organising &amp; volunteering crews</strong>
-          <span>The 2026–27 lineup goes up here soon.</span>
-        </div>
-      </div>
-
-      <!-- 2025–26 archive -->
-      <div class="year" data-year="2025–26" hidden>
-        <h2 class="h2 yh">2025–26</h2>
-        <p class="coords typed">Club coordinators: {clubCoordinators2526.join(' · ')}</p>
-        {committees.map((c) => (
-          <section class="committee" aria-label={`${c} committee`}>
-            <h3 class="h3 ch">{c} committee</h3>
-            <div class="grid small" data-flip>
-              {archive2526.filter((p) => p.committee === c).map((p, i) => (
-                <div class="cell" data-team={p.team}>
-                  <PersonFile name={p.name} role={p.team} photo={p.photo} />
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
+          <span class="crew-cta">See everyone →</span>
+        </button>
       </div>
       <p class="none muted" hidden>No one in this team for this year yet.</p>
     </Folder>
+
+    <dialog id="crew-dialog" class="crew-dialog" aria-labelledby="crew-title">
+      <div class="crew-head">
+        <h2 id="crew-title" class="h2">Organising &amp; volunteering crews</h2>
+        <button type="button" class="crew-close" aria-label="Close">✕</button>
+      </div>
+      {crewGroups.map((g) => (
+        <section class="crew-sec" aria-label={`${g.name} crew`}>
+          <h3 class="h3 ch">{g.name} crew</h3>
+          <div class="grid small">
+            {g.people.map((p) => <PersonFile name={p.name} role={p.team} photo={p.photo} />)}
+          </div>
+        </section>
+      ))}
+    </dialog>
   </main>
   <Footer />
 </BaseLayout>
@@ -62,10 +59,29 @@ const committees = ['Core', 'Organising', 'Volunteering'] as const;
   .grid.small { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--s-7) var(--s-4); }
   .cell[hidden] { display: none; }
   .soon { margin-top: var(--s-8); }
-  .coords { color: var(--text-soft); margin: calc(-1 * var(--s-4)) 0 var(--s-6); }
-  .committee + .committee { margin-top: var(--s-8); }
   .ch { margin-bottom: var(--s-6); color: var(--text-soft); }
-  .committee[hidden] { display: none; }
+
+  /* crews card → dialog */
+  .crew-open { width: 100%; font: inherit; text-align: left; background: none; cursor: pointer; transition: border-color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out); }
+  .crew-cta { color: var(--teal); font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) { .crew-open:hover { border-color: var(--text-soft); background: var(--folder-hover); } }
+  .crew-open:active { transform: scale(0.995); }
+  .crew-dialog {
+    width: min(1100px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: clamp(20px, 4vw, 48px);
+    background: var(--folder); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-folder);
+    box-shadow: var(--shadow-raised); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .crew-dialog::backdrop { background: rgb(5 10 20 / 0.72); }
+  .crew-dialog[open] { animation: crew-in var(--dur-sheet) var(--ease-out); }
+  .crew-dialog[open]::backdrop { animation: crew-fade var(--dur-ui) var(--ease-out); }
+  @keyframes crew-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+  @keyframes crew-fade { from { opacity: 0; } }
+  .crew-head { display: flex; align-items: start; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-7); }
+  .crew-head .h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .crew-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--folder-2); color: var(--text); font-size: 1.125rem; cursor: pointer; }
+  @media (hover: hover) and (pointer: fine) { .crew-close:hover { background: var(--folder-hover); } }
+  .crew-sec + .crew-sec { margin-top: var(--s-8); }
+  @media (prefers-reduced-motion: reduce) { .crew-dialog[open], .crew-dialog[open]::backdrop { animation: none; } }
   .none { margin-top: var(--s-5); }
   @media (max-width: 560px) {
     .grid, .grid.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
@@ -145,6 +161,17 @@ const committees = ['Core', 'Organising', 'Volunteering'] as const;
         { duration: 600, delay: Math.min(k++, 8) * 45, easing: IN, fill: 'backwards' });
     }).filter(Boolean) as Animation[];
   }
+
+  // Crews dialog: native <dialog> gives focus trap, Esc and inert page for free.
+  const dlg = document.querySelector<HTMLDialogElement>('#crew-dialog');
+  const opener = document.querySelector<HTMLButtonElement>('.crew-open');
+  opener?.addEventListener('click', () => { dlg?.showModal(); document.documentElement.style.overflow = 'hidden'; });
+  dlg?.querySelector('.crew-close')?.addEventListener('click', () => dlg.close());
+  dlg?.addEventListener('click', (e) => {   // click outside the panel (on the backdrop) closes
+    const r = dlg.getBoundingClientRect();
+    if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+  });
+  dlg?.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener?.focus(); });
 
   document.addEventListener('segment-change', (e) => {
     const { name, value } = (e as CustomEvent).detail;
