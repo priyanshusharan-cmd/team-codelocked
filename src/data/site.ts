@@ -78,7 +78,7 @@ export const archive2526: Member[] = [
   ...m('Core', 'Tech', ['Amitrakshar Mukherjee', 'Ayush Pandey'], { 'Amitrakshar Mukherjee': img('team/amitrakshar-mukherjee.webp'), 'Ayush Pandey': img('team/ayush-pandey.webp') }),
   ...m('Core', 'Marketing', ['G Shivam', 'Sanvi Venkatesh'], { 'G Shivam': img('team/g-shivam.webp'), 'Sanvi Venkatesh': img('team/sanvi-venkatesh.webp') }),
   ...m('Core', 'Design', ['Hrishikesh Shet'], { 'Hrishikesh Shet': img('team/hrishikesh-shet.webp') }),
-  ...m('Organising', 'Tech', ['Priyanshu Sharan', 'Abhishek', 'U Kruthik', 'Abhigyan Shekhar', 'Aditi Anand', 'Dhruv G Nayak', 'Manya Kashyap M', 'Nitin Harsur', 'Srishti Ranjan'], { 'Dhruv G Nayak': img('team/dhruv-g-nayak.webp') }),
+  ...m('Organising', 'Tech', ['Priyanshu Sharan', 'Abhishek', 'U Kruthik', 'Abhigyan Shekhar', 'Aditi Anand', 'Dhruv G Nayak', 'Manya Kashyap M', 'Nitin Harsur', 'Srishti Ranjan'], { 'Priyanshu Sharan': img('team/priyanshu-sharan.webp'), 'Dhruv G Nayak': img('team/dhruv-g-nayak.webp') }),
   ...m('Organising', 'Social & Sponsorship', ['Aakanshya Agarwal', 'Anitej'], { 'Aakanshya Agarwal': img('team/aakanshya-agarwal.webp') }),
   ...m('Organising', 'Marketing', ['Shaistha Siraj']),
   ...m('Organising', 'Event Management', ['Kirti Kumari', 'Omkrrish', 'Pannag', 'Shreya Ravish'], { Omkrrish: img('team/omkrrish.webp'), Pannag: img('team/pannag.webp') }),
