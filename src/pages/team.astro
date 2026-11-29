@@ -8,8 +8,12 @@ import Segmented from '../components/Segmented.astro';
 import TeamBoard from '../components/TeamBoard.astro';
 import Footer from '../components/Footer.astro';
 import { archive2526, teamFilters } from '../data/site';
-// One crew list: people with photos first, everyone else in data order.
-const crew = archive2526.filter((p) => p.committee !== 'Core').sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
+// One crew list: the lead row first, then everyone else in data order.
+const lead = ['Aakanshya Agarwal', 'Pannag', 'Amitrakshar Mukherjee', 'Priya Raj Laxmi', 'Dhruv G Nayak'];
+const crew = [
+  ...lead.map((n) => archive2526.find((p) => p.name === n)!),
+  ...archive2526.filter((p) => p.committee !== 'Core' && !lead.includes(p.name)),
+];
 ---
 <BaseLayout title="Team" description="The people behind TeamCodeLocked, BMSCE's tech club.">
   <FolderTabs current="Team" />
