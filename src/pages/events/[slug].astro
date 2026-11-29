@@ -52,11 +52,28 @@ const { e, prev, next } = Astro.props;
 
     <Folder label="Gallery">
       <h2 class="h2">Gallery</h2>
-      <div class="empty-card" style="margin-top: var(--s-6)">
-        <strong>Photos coming soon</strong>
-        <span>Were you there? Send yours.</span>
-        <Button variant="secondary" href={`mailto:${site.email}?subject=${encodeURIComponent(e.title + ' photos')}`}>Email photos</Button>
-      </div>
+      {e.gallery && e.gallery.length ? (
+        <div class="gallery">
+          {e.gallery.map((src, i) => <img src={src} alt={`${e.title} photo ${i + 1}`} loading="lazy" decoding="async" />)}
+        </div>
+      ) : (
+        <div class="empty-card" style="margin-top: var(--s-6)">
+          <strong>Photos coming soon</strong>
+          <span>Were you there? Send yours.</span>
+          <Button variant="secondary" href={`mailto:${site.email}?subject=${encodeURIComponent(e.title + ' photos')}`}>Email photos</Button>
+        </div>
+      )}
+      {e.videos && e.videos.length > 0 && (
+        <>
+          <button type="button" class="bts-btn" data-open-bts>▶ Behind the scenes</button>
+          <dialog class="bts" aria-label="Behind the scenes videos">
+            <button type="button" class="bts-close" aria-label="Close">✕</button>
+            <div class="bts-grid">
+              {e.videos.map((v) => <video src={v} muted loop playsinline preload="none"></video>)}
+            </div>
+          </dialog>
+        </>
+      )}
     </Folder>
 
     <nav class="pager desk-sec" aria-label="More events">
@@ -67,7 +84,33 @@ const { e, prev, next } = Astro.props;
   <Footer />
 </BaseLayout>
 
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.bts');
+  const vids = () => [...(dlg?.querySelectorAll('video') ?? [])];
+  document.querySelector('[data-open-bts]')?.addEventListener('click', () => {
+    dlg?.showModal(); vids().forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+  });
+  const shut = () => { vids().forEach((v) => v.pause()); dlg?.close(); };
+  dlg?.querySelector('.bts-close')?.addEventListener('click', shut);
+  dlg?.addEventListener('click', (ev) => { if (ev.target === dlg) shut(); });
+  dlg?.addEventListener('close', () => vids().forEach((v) => v.pause()));
+</script>
+
 <style>
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-5); margin-top: var(--s-6); }
+  .gallery img { width: 100%; height: 340px; object-fit: cover; background: #fff; padding: 10px; box-shadow: var(--shadow-raised); }
+  .bts-btn { margin-top: var(--s-6); min-height: 48px; padding: 0 22px; border-radius: var(--r-control); border: 1px solid var(--line);
+    background: var(--text); color: var(--desk); font: 700 1rem/1 var(--font-text); transition: transform var(--dur-press) var(--ease-out); }
+  .bts-btn:active { transform: scale(0.97); }
+  .bts { width: min(1100px, 92vw); max-height: 88vh; padding: var(--s-6); border: 0; border-radius: var(--r-folder); background: var(--desk); color: var(--on-desk); overflow: auto; }
+  .bts::backdrop { background: rgb(4 8 14 / 0.75); }
+  .bts[open] { animation: bts-in 260ms var(--ease-out); }
+  @keyframes bts-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .bts-close { position: sticky; top: 0; float: right; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--desk-line); background: var(--desk-2); color: var(--on-desk); z-index: 2; }
+  .bts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); clear: both; padding-top: var(--s-4); }
+  .bts-grid video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; background: #000; }
+  @media (prefers-reduced-motion: reduce) { .bts[open] { animation: none; } }
+
   .case-hero {
     margin: 0 var(--desk-margin); background: var(--case); color: #fff; border-radius: 0 var(--r-folder) var(--r-folder) var(--r-folder);
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); padding: clamp(24px, 4.5vw, 64px); box-shadow: var(--shadow-folder);

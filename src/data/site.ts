@@ -48,6 +48,19 @@ export const events = [
     ],
     about: 'Four rounds of teamwork in CR-301. Think fast, adapt faster.',
   },
+  {
+    slug: 'club-orientation', no: '04', title: 'Club Orientation', dateLabel: '1 Oct', date: '1 October 2026, 11 AM – 1 PM',
+    color: '#241b3d', poster: img('events/club-orientation-poster.webp'), status: 'Solved' as CaseStatus,
+    venue: 'BMSCE campus', team: 'Open to all', prize: '—', tagline: 'Your next chapter starts here.',
+    rounds: [
+      ['Meet the club', 'Who we are and what we run.'],
+      ['Meet the crews', 'Tech, Design, Events, Marketing, Social & Sponsorship.'],
+      ['Ask us anything', 'Talk to the heads and find your fit.'],
+    ],
+    about: 'Where new students met TeamCodeLocked and found their crew.',
+    gallery: [img('events/orientation/orientation-1.webp'), img('events/orientation/orientation-2.webp')],
+    videos: [1, 2, 3, 4, 5, 6].map((n) => `${base}/videos/orientation/bts-${n}.mp4`),
+  },
 ];
 
 export const faculty = { name: 'Dr. Namratha M', role: 'Faculty Coordinator', photo: img('team/namratha-m.webp') };
