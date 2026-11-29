@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
     </nav>
     <div class="fine num">
       <p>© {year} TeamCodeLocked · BMSCE, Basavanagudi, Bengaluru</p>
-      <p class="credit">Designed &amp; built by <span>Priyanshu Sharan</span>, <span>Abhishek</span> &amp; <span>U Kruthik</span></p>
+      <p class="credit">Designed &amp; built by <a href="https://github.com/priyanshusharan-cmd" target="_blank" rel="noopener" aria-label="Priyanshu Sharan on GitHub (opens in a new tab)">Priyanshu Sharan</a>, <a href="https://github.com/Abhishek1835" target="_blank" rel="noopener" aria-label="Abhishek on GitHub (opens in a new tab)">Abhishek</a> &amp; <a href="https://github.com/Styleads" target="_blank" rel="noopener" aria-label="U Kruthik on GitHub (opens in a new tab)">U Kruthik</a></p>
     </div>
   </div>
 </footer>
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
   @media (hover: hover) and (pointer: fine) { a:hover { background-size: 100% 1px; } }
   .fine { grid-column: 1 / -1; border-top: 1px solid var(--desk-line); padding-top: var(--s-4); margin-top: var(--s-2); color: var(--on-desk-soft); font: 700 0.75rem/1.4 var(--font-typed); letter-spacing: 0.05em; text-transform: uppercase;
            display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); }
-  .credit span { color: var(--on-desk); white-space: nowrap; }
+  .credit a { color: var(--on-desk); padding: 0; letter-spacing: inherit; }
   @media (max-width: 760px) { .inner { grid-template-columns: 1fr; } nav { gap: var(--s-6); } }
   @media (max-width: 480px) { nav { grid-template-columns: 1fr; gap: var(--s-4); } a { white-space: normal; overflow-wrap: anywhere; } }
 </style>
