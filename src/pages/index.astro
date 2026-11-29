@@ -35,7 +35,7 @@ import { site, events, crews, heads, img, href } from '../data/site';
           <Exhibit src={img('events/utsav-2026-group.webp')} alt="TeamCodeLocked members at Mind Snap, Utsav 2026" tagTitle="Mind Snap" tagLine="Utsav 2026" eager />
         </div>
         <div class="peek">
-          {events.map((e, i) => (
+          {events.slice(0, 3).map((e, i) => (
             <div class="enter" style={`--t:${640 + i * 70}ms;--d:60px`}>
               <CaseFolder mini no={e.no} dateLabel={e.dateLabel} title={e.title} href="#cases" color={e.color} status={e.status} />
             </div>
