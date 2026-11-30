@@ -89,11 +89,11 @@
    Toggled by html[data-theme]; "navy" keeps the original folder above. */
 :root[data-theme="teal"] {
   --folder: #05a89c;        /* matches the active tab; top-left of the gradient */
-  --folder-2: #02607a;
+  --folder-2: #0c7c90;
   --folder-3: #03707e;
   --folder-hover: #0bb5a6;
-  --folder-fill: linear-gradient(135deg, #0cc1ad 0%, #07a29c 30%, #088d97 55%, #015a7b 100%);
-  --folder-2-fill: linear-gradient(135deg, #02888d 0%, #024f68 45%, #002b53 75%, #002655 100%);
+  --folder-fill: linear-gradient(135deg, #14c2b0 0%, #0fada4 35%, #0d9a9e 65%, #0e8193 100%);
+  --folder-2-fill: linear-gradient(135deg, #0c959a 0%, #0c8293 45%, #0e6f89 75%, #116483 100%);
   --text-soft: #e2f3f1;
   --line: rgb(242 248 248 / 0.22);
   --on-desk-soft: #a7c3c6;
