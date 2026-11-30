@@ -23,16 +23,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fullTitle = title ? `${title} · TeamCodeLocked` : 'TeamCodeLocked · BMSCE tech club';
 ---
 <!doctype html>
-<html lang="en" style={`--grain:url(${base}/brand/grain.svg)`}>
+<html lang="en" data-theme="teal" style={`--grain:url(${base}/brand/grain.svg)`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e1a2e" />
+    <meta name="theme-color" content="#0b1220" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
+      // Colour theme: teal (default) or navy, remembered per browser. Set before paint.
+      try { var t = localStorage.getItem('tcld_theme'); if (t === 'navy' || t === 'teal') document.documentElement.dataset.theme = t; } catch (e) {}
       // Always open at the top of the page (don't restore an old scroll spot or a #section)
       try { history.scrollRestoration = 'manual'; } catch (e) {}
       if (location.hash && !sessionStorage.getItem('tcld_nav')) { history.replaceState(null, '', location.pathname + location.search); }
@@ -47,5 +49,48 @@ const fullTitle = title ? `${title} · TeamCodeLocked` : 'TeamCodeLocked · BMSC
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+      <span class="tt-swatch" aria-hidden="true"></span>
+      <span class="tt-label">Theme</span>
+    </button>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        function sync() {
+          var next = root.dataset.theme === 'navy' ? 'teal' : 'navy';
+          btn.dataset.next = next;
+          btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+          btn.querySelector('.tt-label').textContent = next === 'navy' ? 'Navy' : 'Teal';
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var next = btn.dataset.next;
+          var apply = function () { root.dataset.theme = next; sync(); };
+          var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (document.startViewTransition && !still) document.startViewTransition(apply); else apply();
+          try { localStorage.setItem('tcld_theme', next); } catch (e) {}
+        });
+      })();
+    </script>
   </body>
 </html>
+
+<style is:global>
+  .theme-toggle {
+    position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 10px;
+    border: 1px solid var(--desk-line); border-radius: 999px; background: var(--desk-2); color: var(--on-desk);
+    font: 700 0.8125rem/1 var(--font-typed); letter-spacing: 0.06em; text-transform: uppercase;
+    box-shadow: var(--shadow-raised);
+    transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+  }
+  .theme-toggle:active { transform: scale(0.96); }
+  @media (hover: hover) and (pointer: fine) { .theme-toggle:hover { border-color: var(--on-desk-soft); } }
+  /* swatch previews the theme you'll switch to */
+  .tt-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.85);
+    background: linear-gradient(155deg, #1f8f8b, #177673); }
+  .theme-toggle[data-next='navy'] .tt-swatch { background: #1f3b6b; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; animation-timing-function: var(--ease-out); }
+</style>

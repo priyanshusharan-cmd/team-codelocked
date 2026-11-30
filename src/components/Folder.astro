@@ -19,9 +19,9 @@ const { spread = false, id, class: cls, label } = Astro.props;
     position: relative; margin: 0 var(--desk-margin); border-radius: 0 var(--r-folder) var(--r-folder) var(--r-folder);
     overflow: hidden; box-shadow: var(--shadow-folder);
   }
-  .page { position: relative; background: var(--folder); color: var(--text); padding: clamp(28px, 4.5vw, 64px); }
+  .page { position: relative; background: var(--folder-fill); color: var(--text); padding: clamp(28px, 4.5vw, 64px); }
   .page::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: soft-light;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-opacity, 0.08); mix-blend-mode: soft-light;
     background-image: var(--grain);
   }
   .page > :global(*) { position: relative; }
@@ -29,7 +29,7 @@ const { spread = false, id, class: cls, label } = Astro.props;
   :global(.folder.spill) { overflow: visible; }
   :global(.folder.spill) .page { border-radius: 0 var(--r-folder) var(--r-folder) var(--r-folder); }
   .spread { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .spread .right { background: var(--folder-2); border-left: 2px solid var(--line); }
+  .spread .right { background: var(--folder-2-fill); border-left: 2px solid var(--line); }
   @media (max-width: 860px) {
     .folder { border-radius: var(--r-folder); }
     .spread { grid-template-columns: 1fr; }

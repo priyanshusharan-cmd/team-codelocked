@@ -106,7 +106,7 @@ const { e, prev, next } = Astro.props;
   .bts-btn { margin-top: var(--s-6); min-height: 48px; padding: 0 22px; border-radius: var(--r-control); border: 1px solid var(--line);
     background: var(--text); color: var(--desk); font: 700 1rem/1 var(--font-text); transition: transform var(--dur-press) var(--ease-out); }
   .bts-btn:active { transform: scale(0.97); }
-  .bts { position: fixed; inset: 0; margin: auto; width: min(1180px, 92vw); max-height: 88vh; padding: clamp(24px, 4vw, 56px); border: 0; border-radius: var(--r-folder); background: var(--folder); color: var(--text); overflow: auto; box-shadow: var(--shadow-folder); }
+  .bts { position: fixed; inset: 0; margin: auto; width: min(1180px, 92vw); max-height: 88vh; padding: clamp(24px, 4vw, 56px); border: 0; border-radius: var(--r-folder); background: var(--folder-fill); color: var(--text); overflow: auto; box-shadow: var(--shadow-folder); }
   .bts-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
   .bts::backdrop { background: rgb(4 8 14 / 0.75); }
   .bts[open] { animation: bts-in 260ms var(--ease-out); }
