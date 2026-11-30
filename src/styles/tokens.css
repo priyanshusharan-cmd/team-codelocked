@@ -79,6 +79,12 @@
   --dur-hero: 600ms;
 }
 
+:root[data-theme="navy"] {
+  --folder: #3a72c4;        /* matches the active tab; top-left of the gradient */
+  --folder-fill: linear-gradient(135deg, #3a72c4 0%, #2a56a0 30%, #1f3f7e 55%, #142a5a 100%);
+  --folder-2-fill: linear-gradient(135deg, #24498c 0%, #18326a 45%, #0f2149 75%, #0b1a3c 100%);
+}
+
 /* ---- Teal theme: the club-logo teal with a soft gradient (default) ----
    Toggled by html[data-theme]; "navy" keeps the original folder above. */
 :root[data-theme="teal"] {
