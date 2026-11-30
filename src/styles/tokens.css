@@ -82,12 +82,12 @@
 /* ---- Teal theme: the club-logo teal with a soft gradient (default) ----
    Toggled by html[data-theme]; "navy" keeps the original folder above. */
 :root[data-theme="teal"] {
-  --folder: #1f8f8b;        /* matches the active tab; top-left of the gradient */
-  --folder-2: #1a807d;
-  --folder-3: #146866;
-  --folder-hover: #23a09b;
-  --folder-fill: linear-gradient(155deg, #1f8f8b 0%, #1d8b88 45%, #177673 100%);
-  --folder-2-fill: linear-gradient(155deg, #1b827f 0%, #1a7c7b 50%, #146a68 100%);
+  --folder: #05a89c;        /* matches the active tab; top-left of the gradient */
+  --folder-2: #02607a;
+  --folder-3: #03707e;
+  --folder-hover: #0bb5a6;
+  --folder-fill: linear-gradient(135deg, #0cc1ad 0%, #07a29c 30%, #088d97 55%, #015a7b 100%);
+  --folder-2-fill: linear-gradient(135deg, #02888d 0%, #024f68 45%, #002b53 75%, #002655 100%);
   --text-soft: #e2f3f1;
   --line: rgb(242 248 248 / 0.22);
   --on-desk-soft: #a7c3c6;
