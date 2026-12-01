@@ -67,11 +67,11 @@ export const faculty = { name: 'Dr. Namratha M', role: 'Faculty Coordinator', ph
 
 // 2026–27 heads (from Amitrakshar, 27 Nov 2026). Photos are temporary demo copies.
 export const heads = [
-  { name: 'Pannag', role: 'Team Head', email: 'pannagk.cs24@bmsce.ac.in', photo: img('team/Pannag1.jpeg') },
-  { name: 'Aakanshya', role: 'Team Head', email: 'aakanshyaagarwalla.cs24@bmsce.ac.in', photo: img('team/Aakanshya.jpg'), position: '45% 40%' },
+  { name: 'Pannag', role: 'Club Head', email: 'pannagk.cs24@bmsce.ac.in', photo: img('team/Pannag1.jpeg') },
+  { name: 'Aakanshya', role: 'Club Head', email: 'aakanshyaagarwalla.cs24@bmsce.ac.in', photo: img('team/Aakanshya.jpg'), position: '45% 40%' },
   { name: 'Niyati Jain', role: 'Event Management', email: 'neyati.cs24@bmsce.ac.in',photo: img('team/Neyati_jain.jpeg') },
   { name: 'Dhruv', role: 'Marketing', email: 'dhruvkumar.cs24@bmsce.ac.in',photo: img('team/Dhruv.jpeg') },
-  { name: 'Anagha Avinash', role: 'Social Media', email: 'anaghaavinash.cs24@bmsce.ac.in',photo: img('team/Anagha_avinash.jpeg') },
+  { name: 'Anagha Avinash', role: 'Social Media & Sponsorship', email: 'anaghaavinash.cs24@bmsce.ac.in',photo: img('team/Anagha_avinash.jpeg') },
   { name: 'Priya', role: 'Design', email: 'priyaraj.cs24@bmsce.ac.in', photo: img('team/Priya.jpeg') },
   { name: 'Amitrakshar', role: 'Tech', email: 'amitrakshar.cs24@bmsce.ac.in', photo: img('team/amitrakshar-mukherjee.webp') },
   { name: 'Dhruv G Nayak', role: 'BitByBit', email: 'dhruvg.cs24@bmsce.ac.in', photo: img('team/dhruv-g-nayak.webp') },
@@ -104,6 +104,6 @@ export const archive2526: Member[] = [
 ];
 export const teamFilters = ['All', 'Tech', 'Design', 'Event Management', 'Marketing', 'Social & Sponsorship'];
 export const headTeam: Record<string, string> = {
-  'Team Head': 'All', 'Event Management': 'Event Management', Marketing: 'Marketing', 'Social Media': 'Social & Sponsorship',
+  'Club Head': 'All', 'Event Management': 'Event Management', Marketing: 'Marketing', 'Social Media & Sponsorship': 'Social & Sponsorship',
   Design: 'Design', Tech: 'Tech', BitByBit: 'Tech',
 };
