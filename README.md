@@ -84,6 +84,8 @@ Most changes don't need any code. Edit **`src/data/site.ts`**:
 
 Photos go in `public/images/team/` and posters in `public/images/events/`. WebP works best.
 
+The [website manual](docs/USER_MANUAL.md) explains it step by step: adding events, updating the team, preparing photos, publishing, and handing over to the next team.
+
 ## 📁 Project structure
 
 ```text
@@ -118,7 +120,7 @@ Designed and built for TeamCodeLocked, BMSCE.
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). See also the [privacy policy](docs/PRIVACY_POLICY.md) and the [terms](docs/TERMS_AND_CONDITIONS.md).
 
 <div align="center">
 <br>
